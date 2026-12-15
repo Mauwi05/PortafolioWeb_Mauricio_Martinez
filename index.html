@@ -3,234 +3,793 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ing. Mauricio Martínez | Desarrollador Web Frontend, QA & PM</title>
-  <!-- Enlace a tu CSS modular y limpio -->
+  <meta name="description" content="Portafolio de Mauricio Julián Martínez Rodríguez — Ingeniero en Sistemas Computacionales especializado en Desarrollo Web Frontend, Mobile (Flutter), QA Testing, Análisis de Datos y Project Management." />
+  <title>Ing. Mauricio Martínez | Full-Stack, Mobile, QA &amp; PM</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
 
+  <!-- Barra de progreso de scroll -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
   <!-- Fondos -->
-  <canvas id="binaryCanvas" class="fondo-canvas"></canvas>
-  <div class="fondo-gradiente"></div>
+  <canvas id="binaryCanvas" class="fondo-canvas" aria-hidden="true"></canvas>
+  <div class="fondo-gradiente" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
   <!-- Barra de Navegación -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="contenedor navbar-contenido">
-      <a href="#inicio" class="logo">
-        <span class="corchetes">&lt; <span class="colorname">Ing.Sistemas: Mauricio Martínez</span> &gt;</span>
+      <a href="#inicio" class="logo" aria-label="Inicio">
+        <span class="corchetes">&lt;</span>
+        <span class="colorname">Mauricio<span class="texto-esmeralda">.dev</span></span>
+        <span class="corchetes">/&gt;</span>
       </a>
 
       <!-- Menú Desktop -->
-      <nav class="menu-desktop">
-        <a href="#soluciones">Soluciones</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#cotizar" class="boton-cotizar-nav">Cotizar Proyecto</a>
+      <nav class="menu-desktop" aria-label="Navegación principal">
+        <a href="#soluciones" class="nav-link" data-i18n="nav.solutions">Servicios</a>
+        <a href="#proyectos" class="nav-link" data-i18n="nav.projects">Proyectos</a>
+        <a href="#experiencia" class="nav-link" data-i18n="nav.experience">Experiencia</a>
+        <a href="#habilidades" class="nav-link" data-i18n="nav.skills">Stack</a>
+        <a href="#sobre-mi" class="nav-link" data-i18n="nav.about">Sobre mí</a>
       </nav>
 
-      <!-- Botón Menú Móvil -->
-      <button id="menuBtn" class="boton-movil" aria-label="Abrir menú">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <!-- Controles de barra -->
+      <div class="navbar-acciones">
+        <!-- Selector de Idioma ES / EN -->
+        <div class="lang-switch" role="group" aria-label="Cambiar idioma">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Control de animación de fondo -->
+        <button id="matrixToggle" class="icono-nav-btn" type="button" title="Pausar/Reanudar fondo binario" aria-label="Alternar animación de fondo">
+          <svg class="icon-pause" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <svg class="icon-play oculto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+
+        <a href="#cotizar" class="boton-cotizar-nav" data-i18n="nav.cta">Cotizar Proyecto</a>
+
+        <!-- Botón Menú Móvil -->
+        <button id="menuBtn" class="boton-movil" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Desplegable Móvil -->
-    <nav id="mobileMenu" class="menu-movil oculto">
-      <a href="#soluciones" class="enlace-movil">Soluciones</a>
-      <a href="#sobre-mi" class="enlace-movil">Sobre mí</a>
-      <a href="#proyectos" class="enlace-movil">Proyectos y Experiencia</a>
-      <a href="#habilidades" class="enlace-movil">Stack Tecnológico</a>
-      <a href="#cotizar" class="enlace-movil boton-primario" style="text-align: center; margin-top: 12px;">Cotizar Proyecto</a>
+    <nav id="mobileMenu" class="menu-movil oculto" aria-label="Navegación móvil">
+      <a href="#soluciones" class="enlace-movil" data-i18n="nav.solutions">Servicios</a>
+      <a href="#proyectos" class="enlace-movil" data-i18n="nav.projects">Proyectos</a>
+      <a href="#experiencia" class="enlace-movil" data-i18n="nav.experience">Experiencia</a>
+      <a href="#habilidades" class="enlace-movil" data-i18n="nav.skills">Stack</a>
+      <a href="#sobre-mi" class="enlace-movil" data-i18n="nav.about">Sobre mí</a>
+      <a href="#cotizar" class="enlace-movil boton-primario" style="text-align: center; margin-top: 12px;" data-i18n="nav.cta">Cotizar Proyecto</a>
     </nav>
   </header>
 
   <main class="contenedor">
-    
-    <!-- HERO SECTION -->
-    <section id="inicio" class="seccion-hero reveal">
-      <div class="etiqueta-disponibilidad">
-        <span class="punto-pulso"></span>
-        DISPONIBLE PARA PROYECTOS WEB, FRONTEND & CONSULTORÍA QA
-      </div>
 
-      <h1 class="titulo-principal">
-        Transformo tus ideas en
-        <span class="texto-gradiente">arquitecturas web rápidas, escalables y libres de errores.</span>
-      </h1>
+    <!-- HERO SECTION (LANDING SPLIT) -->
+    <section id="inicio" class="seccion-hero">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="etiqueta-disponibilidad">
+            <span class="punto-pulso"></span>
+            <span data-i18n="hero.badge">DISPONIBLE PARA PROYECTOS WEB, MOBILE, QA &amp; PM</span>
+          </div>
 
-      <p class="subtitulo-principal">
-        Soy <strong>Mauricio Julián Martínez Rodríguez</strong>, Ingeniero en Sistemas Computacionales. Especializado como <strong class="texto-esmeralda">Desarrollador web Frontend, QA Tester y Project Manager</strong> para soluciones web modernas y eficientes.
-      </p>
-      
-      <!-- Nuevo bloque para la máquina de escribir -->
-      <p class="subtitulo-principal" style="margin-top: 16px;">
-        <span class="gris" style="color: #94a3b8;">Actualmente, me enfoco en:</span>
-        <strong class="texto-esmeralda typed-text"></strong><span class="cursor">|</span>
-      </p>
+          <h1 class="titulo-principal">
+            <span data-i18n="hero.titleStart">Transformo ideas en</span>
+            <span class="texto-gradiente" data-i18n="hero.titleHighlight">productos digitales, escalables y optimizados.</span>
+          </h1>
 
-      <div class="grupo-botones">
-        <a href="#cotizar" class="boton-primario">
-          Cotiza un proyecto ahora <span>→</span>
-        </a>
-        <a href="./archivos/CV - ING.MAURICIOMARTINEZ.pdf" target="_blank" rel="noopener noreferrer" class="boton-secundario">
-          Descargar CV (PDF)
-        </a>
-      </div>
+          <p class="subtitulo-principal" data-i18n-html="hero.subtitle">
+            Soy <strong>Mauricio Julián Martínez Rodríguez</strong>, Ingeniero en Sistemas Computacionales. Combino <strong class="texto-esmeralda">Desarrollo Full-Stack &amp; Mobile, QA Testing, Análisis de Datos y Project Management</strong> para llevar soluciones de concepto a producción.
+          </p>
 
-      <div id="soluciones" class="redes-sociales">
-        <a href="https://github.com/MauricioMartinezRodriguez" target="_blank" class="icono-social" aria-label="GitHub">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-        </a>
-        <a href="https://wa.me/529993386267?text=Hola%20Mau,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" class="icono-social" aria-label="WhatsApp">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
-        </a>
-        <a href="mailto:maubeckam05@gmail.com" class="icono-social" aria-label="Correo">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        </a>
-      </div>
+          <p class="linea-typewriter">
+            <span class="gris" data-i18n="hero.focusPrefix">Actualmente me enfoco en:</span>
+            <strong class="texto-esmeralda typed-text"></strong><span class="cursor">|</span>
+          </p>
 
-      <!-- Tarjetas de Soluciones -->
-      <div class="grid-soluciones">
-        <div class="tarjeta reveal">
-          <div class="etiqueta-codigo">01 // DESARROLLO FRONTEND</div>
-          <h3 class="tarjeta-titulo">Interfaces Modernas y Rápidas</h3>
-          <p class="tarjeta-texto">Programación de interfaces dinámicas y responsivas con React, Tailwind CSS, Vite y JavaScript.</p>
+          <div class="grupo-botones">
+            <a href="#proyectos" class="boton-primario">
+              <span data-i18n="hero.ctaProjects">Explorar Proyectos</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#cotizar" class="boton-outline" data-i18n="hero.ctaQuote">Cotizar Proyecto</a>
+            <a href="./archivos/CV - ING.MAURICIOMARTINEZ.pdf" target="_blank" rel="noopener noreferrer" class="boton-secundario">
+              <svg class="btn-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span data-i18n="hero.ctaCv">Descargar CV</span>
+            </a>
+          </div>
+
+          <!-- Redes Sociales Actualizadas -->
+          <div class="redes-sociales">
+            <a href="https://github.com/Mauwi05" target="_blank" rel="noopener noreferrer" class="icono-social" aria-label="GitHub Mauwi05" data-tooltip="GitHub @Mauwi05">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/mauwi05/" target="_blank" rel="noopener noreferrer" class="icono-social" aria-label="LinkedIn mauwi05" data-tooltip="LinkedIn /in/mauwi05">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="https://wa.me/529993386267?text=Hola%20Mau,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener noreferrer" class="icono-social" aria-label="WhatsApp" data-tooltip="WhatsApp">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            </a>
+            <a href="mailto:maubeckam05@gmail.com" class="icono-social" aria-label="Correo" data-tooltip="maubeckam05@gmail.com">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
+          </div>
         </div>
-        <div class="tarjeta reveal delay-100">
-          <div class="etiqueta-codigo">02 // CONTROL DE CALIDAD (QA)</div>
-          <h3 class="tarjeta-titulo">Estabilidad Garantizada</h3>
-          <p class="tarjeta-texto">Auditorías técnicas, depuración de APIs y resolución de errores de servidor para sistemas estables.</p>
+
+        <!-- Consola Interactiva en el Hero -->
+        <div class="hero-terminal-wrap reveal delay-150">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">mauwi05@os: ~/portfolio</span>
+              <span class="terminal-status">ONLINE</span>
+            </div>
+
+            <div id="terminalOutput" class="terminal-body" role="log" aria-live="polite"></div>
+
+            <div class="terminal-chips" aria-label="Comandos rápidos">
+              <button type="button" class="cmd-chip" data-cmd="about" data-i18n="terminal.cmdAbout">sobre-mi</button>
+              <button type="button" class="cmd-chip" data-cmd="projects" data-i18n="terminal.cmdProjects">proyectos</button>
+              <button type="button" class="cmd-chip" data-cmd="skills" data-i18n="terminal.cmdSkills">habilidades</button>
+              <button type="button" class="cmd-chip" data-cmd="qa" data-i18n="terminal.cmdQa">test-qa</button>
+              <button type="button" class="cmd-chip" data-cmd="contact" data-i18n="terminal.cmdContact">contacto</button>
+              <button type="button" class="cmd-chip" data-cmd="clear" data-i18n="terminal.cmdClear">limpiar</button>
+            </div>
+
+            <form id="terminalForm" class="terminal-input-row" autocomplete="off">
+              <span class="terminal-prompt">mauwi05$</span>
+              <input
+                type="text"
+                id="terminalInput"
+                class="terminal-input"
+                placeholder="Escribe 'ayuda' o haz clic arriba..."
+                data-i18n-placeholder="terminal.placeholder"
+                aria-label="Comando de terminal"
+              />
+              <button type="submit" class="terminal-enter" aria-label="Ejecutar comando">↵</button>
+            </form>
+          </div>
         </div>
-        <div class="tarjeta reveal delay-200">
-          <div class="etiqueta-codigo">03 // GESTIÓN, DATOS & IA</div>
-          <h3 class="tarjeta-titulo">Optimización de Negocio</h3>
-          <p class="tarjeta-texto">Liderazgo con Scrum, administración de bases de datos SQL, flujos con IA y conversión CRM (MQL a SQL).</p>
+      </div>
+
+      <!-- Barra de Métricas / Prueba de Valor -->
+      <div class="metrics-strip reveal delay-200">
+        <div class="metric-item">
+          <span class="metric-value"><span class="counter" data-target="4">0</span>+</span>
+          <span class="metric-label" data-i18n="metrics.projects">Proyectos Web, App &amp; NASA</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value"><span class="counter" data-target="25">0</span>+</span>
+          <span class="metric-label" data-i18n="metrics.tools">Tecnologías y Herramientas</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">B2</span>
+          <span class="metric-label" data-i18n="metrics.english">Inglés B2 • Español Nativo</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">360°</span>
+          <span class="metric-label" data-i18n="metrics.approach">Full-Stack • QA • Scrum PM</span>
         </div>
       </div>
     </section>
 
-    <!-- SOBRE MÍ -->
-    <section id="sobre-mi" class="seccion grid-sobre-mi">
-      <div class="reveal">
-        <span class="etiqueta-seccion">Perfil Profesional</span>
-        <h2 class="titulo-seccion">Ingeniería en Sistemas Computacionales con visión Full-Stack</h2>
-        <p class="texto-normal">Formado en el <strong>Instituto Tecnológico de Mérida</strong>, me especializo en optimizar arquitecturas web, depurar flujos de red y administrar bases de datos para la toma de decisiones.</p>
-        <p class="texto-normal" style="margin-top: 8px;">Combino habilidades técnicas Full-Stack con metodologías de gestión (<strong>Project Management y QA</strong>) para aportar soluciones eficientes a problemas complejos.</p>
+    <!-- SERVICIOS / SOLUCIONES -->
+    <section id="soluciones" class="seccion">
+      <div class="seccion-header reveal">
+        <span class="etiqueta-seccion" data-i18n="solutions.eyebrow">Propuesta de Valor</span>
+        <h2 class="titulo-seccion" data-i18n="solutions.title">¿Cómo puedo impulsar tu proyecto o equipo?</h2>
+        <p class="subtitulo-seccion" data-i18n="solutions.subtitle">Un enfoque integral que une ingeniería de software, pruebas rigurosas de calidad y visión de negocio.</p>
       </div>
 
-      <div class="tarjeta-contacto reveal delay-200">
-        <h3 class="contacto-titulo">Ficha Técnica & Contacto</h3>
+      <div class="grid-soluciones">
+        <article class="tarjeta tilt-card reveal">
+          <div class="tarjeta-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+              <line x1="14" y1="4" x2="10" y2="20"></line>
+            </svg>
+          </div>
+          <div class="etiqueta-codigo" data-i18n="solutions.card1.code">01 // DESARROLLO WEB &amp; MOBILE</div>
+          <h3 class="tarjeta-titulo" data-i18n="solutions.card1.title">Interfaces Modernas &amp; Apps Multiplataforma</h3>
+          <p class="tarjeta-texto" data-i18n="solutions.card1.desc">Desarrollo de aplicaciones web en React, TypeScript, Tailwind y Vite, así como apps móviles en Flutter y Firebase con experiencia fluida y responsiva.</p>
+        </article>
+
+        <article class="tarjeta tilt-card reveal delay-100">
+          <div class="tarjeta-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="etiqueta-codigo" data-i18n="solutions.card2.code">02 // CONTROL DE CALIDAD (QA) &amp; APIS</div>
+          <h3 class="tarjeta-titulo" data-i18n="solutions.card2.title">Estabilidad &amp; Auditoría Técnica</h3>
+          <p class="tarjeta-texto" data-i18n="solutions.card2.desc">Pruebas de software, depuración de APIs en Swagger y Postman, rastreo de errores de servidor y evaluación de interfaces para lanzamientos sin fricción.</p>
+        </article>
+
+        <article class="tarjeta tilt-card reveal delay-200">
+          <div class="tarjeta-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+          </div>
+          <div class="etiqueta-codigo" data-i18n="solutions.card3.code">03 // GESTIÓN PM, DATOS &amp; IA</div>
+          <h3 class="tarjeta-titulo" data-i18n="solutions.card3.title">Optimización de Procesos y Conversión</h3>
+          <p class="tarjeta-texto" data-i18n="solutions.card3.desc">Dirección ágil con Scrum, bases de datos SQL/NoSQL, analítica CRM (MQL a SQL) e integración estratégica de herramientas de Inteligencia Artificial.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS DESTACADOS (INTERACTIVE SHOWCASE) -->
+    <section id="proyectos" class="seccion">
+      <div class="seccion-header seccion-header-flex reveal">
+        <div>
+          <span class="etiqueta-seccion" data-i18n="projects.eyebrow">Portafolio Interactivo</span>
+          <h2 class="titulo-seccion" data-i18n="projects.title">Proyectos Destacados</h2>
+          <p class="subtitulo-seccion" data-i18n="projects.subtitle">Explora demos en vivo, vistas previas interactivas y descarga de aplicaciones reales.</p>
+        </div>
+
+        <!-- Filtros de categoría -->
+        <div class="filtro-grupo" role="tablist" aria-label="Filtrar proyectos">
+          <button type="button" class="filtro-btn active" data-filter="all" data-i18n="projects.filterAll">Todos</button>
+          <button type="button" class="filtro-btn" data-filter="web" data-i18n="projects.filterWeb">Web &amp; E-commerce</button>
+          <button type="button" class="filtro-btn" data-filter="mobile" data-i18n="projects.filterMobile">Mobile (Flutter)</button>
+          <button type="button" class="filtro-btn" data-filter="hackathon" data-i18n="projects.filterHackathon">NASA / IA</button>
+        </div>
+      </div>
+
+      <div class="grid-proyectos-showcase">
+
+        <!-- PROYECTO 1: RAÍCES -->
+        <article class="proyecto-card tilt-card reveal" data-category="web">
+          <div class="proyecto-preview browser-preview preview-raices">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">https://raices.techmaleon.com.mx</div>
+              <span class="live-pill">LIVE</span>
+            </div>
+            <div class="browser-stage browser-stage-img">
+              <img src="./imagenes/raices-preview.png" alt="Vista previa de Ecosistema Digital Raíces" class="preview-screenshot" loading="lazy" />
+              <div class="screenshot-scrim"></div>
+              <button type="button" class="preview-overlay-btn open-project-modal" data-project="raices">
+                <span data-i18n="projects.openPreview">Abrir Vista Previa</span> ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="proyecto-body">
+            <div class="proyecto-meta">
+              <span class="badge-tipo" data-i18n="projects.raices.type">Plataforma Web en Producción</span>
+              <span class="fecha-mini" data-i18n="projects.raices.date">Jul 2026 - Presente</span>
+            </div>
+            <h3 class="proyecto-titulo">Ecosistema Digital Raíces — Techmaleon</h3>
+            <p class="proyecto-rol" data-i18n="projects.raices.role">QA Tester, Project Manager &amp; Desarrollador Full-Stack</p>
+            <p class="proyecto-desc" data-i18n="projects.raices.desc">Liderazgo del ciclo de desarrollo, programación de interfaces dinámicas en React, colaboración Back-end para integración de IA en la nube, auditorías técnicas y depuración de APIs.</p>
+
+            <div class="etiquetas-habilidades">
+              <span>React</span><span>APIs / Swagger</span><span>QA Testing</span><span>Cloud AI</span><span>Scrum PM</span>
+            </div>
+
+            <div class="proyecto-acciones">
+              <button type="button" class="btn-card-primary open-project-modal" data-project="raices" data-i18n="projects.btnPreview">Vista Previa</button>
+              <a href="https://raices.techmaleon.com.mx" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+                <span data-i18n="projects.btnVisit">Visitar Sitio</span> ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROYECTO 2: M-COMMERCE (MOBILE APP + SCREENSHOT + APK) -->
+        <article class="proyecto-card tilt-card reveal delay-100" data-category="mobile">
+          <div class="proyecto-preview mobile-preview">
+            <div class="mobile-stage">
+              <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <img src="./imagenes/m-commerce-preview.jpg" alt="Vista previa de la app móvil M-Commerce en Flutter" loading="lazy" />
+              </div>
+              <div class="mobile-floating-badges">
+                <span class="float-badge">Flutter &amp; Dart</span>
+                <span class="float-badge">Custom Lab 3D</span>
+                <span class="float-badge">Firebase RT</span>
+              </div>
+              <button type="button" class="preview-overlay-btn open-project-modal" data-project="mcommerce">
+                <span data-i18n="projects.exploreApp">Explorar App Interactiva</span> ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="proyecto-body">
+            <div class="proyecto-meta">
+              <span class="badge-tipo badge-mobile" data-i18n="projects.mcommerce.type">App Móvil Android (APK)</span>
+              <span class="fecha-mini">Flutter &amp; Firebase</span>
+            </div>
+            <h3 class="proyecto-titulo">M-Commerce — Marketplace &amp; Custom Lab</h3>
+            <p class="proyecto-rol" data-i18n="projects.mcommerce.role">Desarrollador Mobile Full-Stack</p>
+            <p class="proyecto-desc" data-i18n="projects.mcommerce.desc">E-commerce multi-vendedor en Flutter con Provider, Firebase Auth, Firestore en tiempo real, Cloudinary, personalizador 3D, algoritmo Border Flood-Fill en dart:ui, Drops en vivo y PayPal Sandbox.</p>
+
+            <div class="etiquetas-habilidades">
+              <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Cloudinary</span><span>PayPal Sandbox</span>
+            </div>
+
+            <div class="proyecto-acciones">
+              <button type="button" class="btn-card-primary open-project-modal" data-project="mcommerce" data-i18n="projects.btnExplore">Ver Detalles &amp; UI</button>
+              <a href="./archivos/app-release.apk" download="M-Commerce-Mauwi05.apk" class="btn-card-secondary">
+                <span data-i18n="projects.btnApk">Descargar APK</span> ↓
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROYECTO 3: TENON MÉXICO -->
+        <article class="proyecto-card tilt-card reveal" data-category="web">
+          <div class="proyecto-preview browser-preview preview-tenon">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">https://www.tenon.mx</div>
+              <span class="live-pill">LIVE</span>
+            </div>
+            <div class="browser-stage browser-stage-img">
+              <img src="./imagenes/tenon-preview.jpg" alt="Vista previa de Tenon México E-commerce" class="preview-screenshot" loading="lazy" />
+              <div class="screenshot-scrim"></div>
+              <button type="button" class="preview-overlay-btn open-project-modal" data-project="tenon">
+                <span data-i18n="projects.openPreview">Abrir Vista Previa</span> ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="proyecto-body">
+            <div class="proyecto-meta">
+              <span class="badge-tipo" data-i18n="projects.tenon.type">E-commerce en Producción</span>
+              <span class="fecha-mini" data-i18n="projects.tenon.date">Dic 2025 - Mar 2026</span>
+            </div>
+            <h3 class="proyecto-titulo">Tenon México — E-commerce &amp; Analítica</h3>
+            <p class="proyecto-rol" data-i18n="projects.tenon.role">Gerente E-commerce, Desarrollador Front &amp; Analista Web</p>
+            <p class="proyecto-desc" data-i18n="projects.tenon.desc">Optimización técnica y de rendimiento del sitio en WordPress, análisis de bases de datos de ventas y leads para estrategias comerciales, soporte técnico y automatización de facturación.</p>
+
+            <div class="etiquetas-habilidades">
+              <span>WordPress</span><span>E-commerce</span><span>Análisis de Datos</span><span>Automatización</span>
+            </div>
+
+            <div class="proyecto-acciones">
+              <button type="button" class="btn-card-primary open-project-modal" data-project="tenon" data-i18n="projects.btnPreview">Vista Previa</button>
+              <a href="https://www.tenon.mx" target="_blank" rel="noopener noreferrer" class="btn-card-secondary">
+                <span data-i18n="projects.btnVisit">Visitar Sitio</span> ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROYECTO 4: ORBIT HEALTH (NASA SPACE APPS) -->
+        <article class="proyecto-card tilt-card reveal delay-100" data-category="hackathon">
+          <div class="proyecto-preview browser-preview preview-orbit">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">orbit-health://local-offline-app</div>
+              <span class="live-pill pill-space">NASA HACKATHON</span>
+            </div>
+            <div class="browser-stage browser-stage-img">
+              <img src="./imagenes/orbit-preview.jpg" alt="Vista previa de ORBIT Health — NASA Space Apps Challenge" class="preview-screenshot" loading="lazy" />
+              <div class="screenshot-scrim"></div>
+              <button type="button" class="preview-overlay-btn open-project-modal" data-project="orbit" data-tab="screenshot">
+                <span data-i18n="projects.openOrbitDemo">Ver Interfaz &amp; Simulador</span> ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="proyecto-body">
+            <div class="proyecto-meta">
+              <span class="badge-tipo badge-space" data-i18n="projects.orbit.type">Hackathon Internacional</span>
+              <span class="fecha-mini">NASA Space Apps</span>
+            </div>
+            <h3 class="proyecto-titulo">ORBIT Health — NASA Space Apps Challenge</h3>
+            <p class="proyecto-rol" data-i18n="projects.orbit.role">Desarrollador Frontend &amp; UI</p>
+            <p class="proyecto-desc" data-i18n="projects.orbit.desc">Plataforma 100% offline en React y TypeScript de triaje clínico (NEWS2), anatomía por capas, aire en cabina y bienestar privado (NASA-STD-3001), conectada a FastAPI, SQLite y cola SHA-256.</p>
+
+            <div class="etiquetas-habilidades">
+              <span>React</span><span>TypeScript</span><span>FastAPI</span><span>SQLite</span><span>Offline AI</span>
+            </div>
+
+            <div class="proyecto-acciones">
+              <button type="button" class="btn-card-primary open-project-modal" data-project="orbit" data-tab="screenshot" data-i18n="projects.btnOrbitUi">Ver Interfaz Real</button>
+              <button type="button" class="btn-card-secondary open-project-modal" data-project="orbit" data-tab="simulator" data-i18n="projects.btnSimulator">Simulador NEWS2</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA LABORAL Y FORMACIÓN ACADÉMICA -->
+    <section id="experiencia" class="seccion">
+      <div class="seccion-header reveal">
+        <span class="etiqueta-seccion" data-i18n="experience.eyebrow">Trayectoria Comprobada</span>
+        <h2 class="titulo-seccion" data-i18n="experience.title">Experiencia Laboral y Formación</h2>
+      </div>
+
+      <div class="grid-experiencia-layout">
+        <!-- Columna Experiencia (Timeline) -->
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tarjeta-experiencia">
+              <div class="experiencia-top">
+                <span class="fecha-etiqueta" data-i18n="experience.job1.date">Jul 2026 - Presente</span>
+                <a href="https://raices.techmaleon.com.mx" target="_blank" rel="noopener noreferrer" class="enlace-mini">raices.techmaleon.com.mx ↗</a>
+              </div>
+              <h3 class="experiencia-rol" data-i18n="experience.job1.role">QA Tester, Project Manager &amp; Desarrollador Full-Stack</h3>
+              <p class="experiencia-empresa">Ecosistema Digital Raíces — Empresa Techmaleon</p>
+              <ul class="lista-logros">
+                <li data-i18n="experience.job1.b1">Lidero el ciclo de desarrollo del proyecto, ejecutando auditorías, depuración de APIs y resolución de errores de servidor para garantizar estabilidad.</li>
+                <li data-i18n="experience.job1.b2">Programo interfaces dinámicas en React y colaboro en la lógica Back-end para integrar herramientas de IA en la nube de forma fluida.</li>
+              </ul>
+              <div class="etiquetas-habilidades">
+                <span>React</span><span>QA Testing</span><span>APIs / Swagger</span><span>Cloud AI</span><span>Project Management</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tarjeta-experiencia">
+              <div class="experiencia-top">
+                <span class="fecha-etiqueta" data-i18n="experience.job2.date">Dic 2025 - Mar 2026</span>
+                <a href="https://www.tenon.mx" target="_blank" rel="noopener noreferrer" class="enlace-mini">tenon.mx ↗</a>
+              </div>
+              <h3 class="experiencia-rol" data-i18n="experience.job2.role">Gerente E-commerce, Desarrollador Front &amp; Analista Web</h3>
+              <p class="experiencia-empresa">Empresa Tenon México</p>
+              <ul class="lista-logros">
+                <li data-i18n="experience.job2.b1">Lideré la optimización técnica del sitio web (WordPress) y analicé bases de datos de ventas y leads para definir estrategias comerciales.</li>
+                <li data-i18n="experience.job2.b2">Brindé soporte técnico de sistemas operativos y automaticé el flujo de procesos de facturación.</li>
+              </ul>
+              <div class="etiquetas-habilidades">
+                <span>WordPress</span><span>E-commerce</span><span>Análisis de Leads</span><span>Automatización</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="tarjeta-experiencia">
+              <div class="experiencia-top">
+                <span class="fecha-etiqueta" data-i18n="experience.job3.date">Nov 2024 - Dic 2025</span>
+              </div>
+              <h3 class="experiencia-rol" data-i18n="experience.job3.role">Project Manager &amp; QA de Procesos</h3>
+              <p class="experiencia-empresa">Empresa CONSTRO / Letra-capital Inmobiliaria</p>
+              <ul class="lista-logros">
+                <li data-i18n="experience.job3.b1">Integré herramientas de IA para optimizar procesos internos y supervisé la creación y pruebas técnicas de sitios corporativos.</li>
+                <li data-i18n="experience.job3.b2">Implementé métricas de seguimiento en CRM para maximizar la conversión de prospectos (MQL a SQL).</li>
+              </ul>
+              <div class="etiquetas-habilidades">
+                <span>QA Procesos</span><span>CRM (MQL a SQL)</span><span>IA</span><span>Scrum</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Formación e Idiomas -->
+        <aside class="columna-educacion reveal delay-150">
+          <div class="tarjeta-educacion">
+            <div class="etiqueta-codigo" data-i18n="education.tag">FORMACIÓN ACADÉMICA</div>
+
+            <div class="edu-item">
+              <span class="fecha-etiqueta">2022 - 2027</span>
+              <h3 class="edu-titulo">Instituto Tecnológico de Mérida</h3>
+              <p class="edu-sub" data-i18n="education.itm">Ingeniería en Sistemas Computacionales</p>
+            </div>
+
+            <div class="edu-divider"></div>
+
+            <div class="edu-item">
+              <span class="fecha-etiqueta">2018 - 2021</span>
+              <h3 class="edu-titulo">Colegio de Bachilleres del Estado de Yucatán</h3>
+              <p class="edu-sub" data-i18n="education.cobay">Tecnologías de la Información y Comunicación</p>
+            </div>
+          </div>
+
+          <div class="tarjeta-educacion">
+            <div class="etiqueta-codigo" data-i18n="languages.tag">IDIOMAS</div>
+
+            <div class="lang-bar-item">
+              <div class="lang-bar-head">
+                <span data-i18n="languages.es">Español</span>
+                <strong class="texto-esmeralda" data-i18n="languages.esLevel">Nativo</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+            </div>
+
+            <div class="lang-bar-item">
+              <div class="lang-bar-head">
+                <span data-i18n="languages.en">Inglés</span>
+                <strong class="texto-esmeralda" data-i18n="languages.enLevel">Nivel B2</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HABILIDADES Y HERRAMIENTAS (ALINEADO 100% AL CV) -->
+    <section id="habilidades" class="seccion">
+      <div class="seccion-header seccion-header-flex reveal">
+        <div>
+          <span class="etiqueta-seccion" data-i18n="skills.eyebrow">Alineado al CV</span>
+          <h2 class="titulo-seccion" data-i18n="skills.title">Habilidades Técnicas y Herramientas</h2>
+          <p class="subtitulo-seccion" data-i18n="skills.subtitle">Filtra por área para explorar mi stack de desarrollo, QA, bases de datos y gestión.</p>
+        </div>
+
+        <div class="filtro-grupo" role="tablist" aria-label="Filtrar habilidades">
+          <button type="button" class="skill-tab active" data-skill-cat="all" data-i18n="skills.tabAll">Todas</button>
+          <button type="button" class="skill-tab" data-skill-cat="dev" data-i18n="skills.tabDev">Front / Back / Mobile</button>
+          <button type="button" class="skill-tab" data-skill-cat="qa" data-i18n="skills.tabQa">QA Tester</button>
+          <button type="button" class="skill-tab" data-skill-cat="data" data-i18n="skills.tabData">Datos &amp; BD</button>
+          <button type="button" class="skill-tab" data-skill-cat="pm" data-i18n="skills.tabPm">Gestión &amp; IA</button>
+        </div>
+      </div>
+
+      <!-- Categorías de Habilidades del CV -->
+      <div class="grid-skills-cards reveal delay-100">
+        <div class="skill-category-card" data-cat="dev">
+          <h3 class="skill-cat-title" data-i18n="skills.catDev">Desarrollo de Software (Front / Back / Mobile)</h3>
+          <div class="grid-skills">
+            <span class="etiqueta-skill">TypeScript</span>
+            <span class="etiqueta-skill">React</span>
+            <span class="etiqueta-skill">Tailwind CSS</span>
+            <span class="etiqueta-skill">CSS</span>
+            <span class="etiqueta-skill">Vite</span>
+            <span class="etiqueta-skill">JavaScript</span>
+            <span class="etiqueta-skill">Python</span>
+            <span class="etiqueta-skill">PHP</span>
+            <span class="etiqueta-skill">Java</span>
+            <span class="etiqueta-skill">Node.js</span>
+            <span class="etiqueta-skill">Spring Boot</span>
+            <span class="etiqueta-skill">Dart</span>
+            <span class="etiqueta-skill">Flutter</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card" data-cat="qa">
+          <h3 class="skill-cat-title" data-i18n="skills.catQa">Control de Calidad (QA Tester)</h3>
+          <div class="grid-skills">
+            <span class="etiqueta-skill" data-i18n="skills.qa1">Pruebas de Software</span>
+            <span class="etiqueta-skill" data-i18n="skills.qa2">Depuración de APIs en Swagger</span>
+            <span class="etiqueta-skill" data-i18n="skills.qa3">Rastreo de Errores de Servidor</span>
+            <span class="etiqueta-skill" data-i18n="skills.qa4">Evaluación de Interfaces</span>
+            <span class="etiqueta-skill">Postman</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card" data-cat="data">
+          <h3 class="skill-cat-title" data-i18n="skills.catData">Análisis y Bases de Datos</h3>
+          <div class="grid-skills">
+            <span class="etiqueta-skill">Firebase</span>
+            <span class="etiqueta-skill">MySQL</span>
+            <span class="etiqueta-skill">Apache</span>
+            <span class="etiqueta-skill">PostgreSQL</span>
+            <span class="etiqueta-skill">PgAdmin 4</span>
+            <span class="etiqueta-skill">SQLite</span>
+            <span class="etiqueta-skill" data-i18n="skills.data1">Gestión Analítica de CRM</span>
+            <span class="etiqueta-skill" data-i18n="skills.data2">Conversión de Datos (MQL a SQL)</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card" data-cat="pm">
+          <h3 class="skill-cat-title" data-i18n="skills.catPm">Gestión y Flujos de Trabajo</h3>
+          <div class="grid-skills">
+            <span class="etiqueta-skill">Project Management (PM)</span>
+            <span class="etiqueta-skill" data-i18n="skills.pm1">Metodología Scrum</span>
+            <span class="etiqueta-skill">Git</span>
+            <span class="etiqueta-skill">GitHub</span>
+            <span class="etiqueta-skill" data-i18n="skills.pm2">Paquetería Office</span>
+            <span class="etiqueta-skill" data-i18n="skills.pm3">Optimización de Flujos con IA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Herramientas del CV -->
+      <div class="tools-box reveal delay-150">
+        <div class="tools-header">
+          <span class="etiqueta-codigo" data-i18n="tools.eyebrow">ECOSISTEMA DE HERRAMIENTAS</span>
+          <h3 class="tools-title" data-i18n="tools.title">Herramientas que uso día a día</h3>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-pill"><span class="tool-dot"></span>Visual Studio Code / Antigravity</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Git / GitHub</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Android Studio</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Flutter</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Firebase</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Swagger</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Docker</div>
+          <div class="tool-pill"><span class="tool-dot"></span>FileZilla</div>
+          <div class="tool-pill"><span class="tool-dot"></span>IntelliJ IDEA</div>
+          <div class="tool-pill"><span class="tool-dot"></span>PgAdmin 4</div>
+          <div class="tool-pill"><span class="tool-dot"></span>XAMPP</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Postman</div>
+          <div class="tool-pill"><span class="tool-dot"></span>WordPress</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Figma</div>
+          <div class="tool-pill"><span class="tool-dot"></span>Notion</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ & FICHA TÉCNICA -->
+    <section id="sobre-mi" class="seccion grid-sobre-mi">
+      <div class="reveal">
+        <span class="etiqueta-seccion" data-i18n="about.eyebrow">Perfil Profesional</span>
+        <h2 class="titulo-seccion" data-i18n="about.title">Ingeniería en Sistemas Computacionales con visión Full-Stack</h2>
+        <p class="texto-normal" data-i18n-html="about.p1">
+          Orientado al desarrollo de software frontend y móvil, testing de calidad (QA) y análisis de datos. Formado en el <strong>Instituto Tecnológico de Mérida</strong>, me especializo en optimizar arquitecturas web, depurar flujos de red y administrar bases de datos para la toma de decisiones.
+        </p>
+        <p class="texto-normal" style="margin-top: 12px;" data-i18n-html="about.p2">
+          Soy una persona responsable y orientada a la excelencia, combinando habilidades técnicas <strong>Full-Stack</strong> con metodologías de gestión (<strong>Project Management y Scrum</strong>) para aportar soluciones eficientes a problemas complejos.
+        </p>
+      </div>
+
+      <div class="tarjeta-contacto reveal delay-150">
+        <h3 class="contacto-titulo" data-i18n="about.cardTitle">Ficha Técnica &amp; Contacto</h3>
         <ul class="lista-contacto">
-          <li><span class="gris">Institución:</span> <span>Instituto Tecnológico de Mérida</span></li>
-          <li><span class="gris">Idiomas:</span> <span>Español Nativo | Inglés B1</span></li>
-          <li><span class="gris">Correo:</span> <a href="mailto:maubeckam05@gmail.com" class="enlace-esmeralda">maubeckam05@gmail.com</a></li>
-          <li><span class="gris">Teléfono:</span> <span>(999)-338-6267</span></li>
-          <li><span class="gris">GitHub:</span> <a href="https://github.com/MauricioMartinezRodriguez" target="_blank" class="enlace-codigo">Mauricio Martinez</a></li>
+          <li>
+            <span class="gris" data-i18n="about.institution">Institución:</span>
+            <span>Instituto Tecnológico de Mérida</span>
+          </li>
+          <li>
+            <span class="gris" data-i18n="about.languagesLabel">Idiomas:</span>
+            <span class="texto-esmeralda" data-i18n="about.languagesValue">Español Nativo | Inglés B2</span>
+          </li>
+          <li>
+            <span class="gris" data-i18n="about.emailLabel">Correo:</span>
+            <span class="contacto-copy-wrap">
+              <a href="mailto:maubeckam05@gmail.com" class="enlace-esmeralda">maubeckam05@gmail.com</a>
+              <button type="button" id="copyEmailBtn" class="copy-mini-btn" title="Copiar correo" aria-label="Copiar correo">
+                <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </span>
+          </li>
+          <li>
+            <span class="gris" data-i18n="about.phoneLabel">Teléfono:</span>
+            <a href="tel:+529993386267" class="enlace-blanco">+52 (999)-338-6267</a>
+          </li>
+          <li>
+            <span class="gris">GitHub:</span>
+            <a href="https://github.com/Mauwi05" target="_blank" rel="noopener noreferrer" class="enlace-codigo">github.com/Mauwi05</a>
+          </li>
+          <li>
+            <span class="gris">LinkedIn:</span>
+            <a href="https://www.linkedin.com/in/mauwi05/" target="_blank" rel="noopener noreferrer" class="enlace-codigo">in/mauwi05</a>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- EXPERIENCIA Y PROYECTOS -->
-    <section id="proyectos" class="seccion">
-      <span class="etiqueta-seccion reveal">Trayectoria Comprobada</span>
-      <h2 class="titulo-seccion reveal">Proyectos y Experiencia Laboral</h2>
-
-      <div class="grid-proyectos">
-        <div class="tarjeta-experiencia reveal">
-          <div class="experiencia-cabecera">
-            <span class="fecha-etiqueta">Jul 2026 - Actual</span>
-            <h3 class="experiencia-rol">QA Tester, PM & Desarrollador Web</h3>
-            <p class="experiencia-empresa">Ecosistema Digital Raíces — Techmaleon</p>
-            <p class="experiencia-texto">Lideré el ciclo de desarrollo, programé interfaces dinámicas en React e integré herramientas de IA en la nube, ejecutando auditorías y depuración de APIs.</p>
-          </div>
-          <div class="etiquetas-habilidades">
-            <span>React</span><span>QA Testing</span><span>APIs</span>
-          </div>
-        </div>
-
-        <div class="tarjeta-experiencia reveal delay-100">
-          <div class="experiencia-cabecera">
-            <span class="fecha-etiqueta">Dic 2025 - Mar 2026</span>
-            <h3 class="experiencia-rol">Gerente E-commerce & Desarrollador Web</h3>
-            <p class="experiencia-empresa">Empresa Tenon México</p>
-            <p class="experiencia-texto">Optimización técnica del sitio web en WordPress, análisis de bases de datos de ventas/leads y automatización del flujo de facturación.</p>
-          </div>
-          <div class="etiquetas-habilidades">
-            <span>WordPress</span><span>E-commerce</span><span>Datos</span>
-          </div>
-        </div>
-
-        <div class="tarjeta-experiencia reveal delay-200">
-          <div class="experiencia-cabecera">
-            <span class="fecha-etiqueta">Nov 2024 - Dic 2025</span>
-            <h3 class="experiencia-rol">Project Manager & QA de Procesos</h3>
-            <p class="experiencia-empresa">CONSTRO / Letra-capital Inmobiliaria</p>
-            <p class="experiencia-texto">Integración de IA para procesos internos, pruebas técnicas de sitios corporativos y métricas en CRM para conversión de MQL a SQL.</p>
-          </div>
-          <div class="etiquetas-habilidades">
-            <span>QA Procesos</span><span>CRM (MQL a SQL)</span><span>IA</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HABILIDADES -->
-    <section id="habilidades" class="seccion">
-      <span class="etiqueta-seccion reveal">Stack Técnico</span>
-      <h2 class="titulo-seccion reveal">Habilidades y Herramientas</h2>
-      <div class="grid-skills reveal delay-150">
-        <span class="etiqueta-skill">React</span>
-        <span class="etiqueta-skill">Tailwind CSS</span>
-        <span class="etiqueta-skill">Vite</span>
-        <span class="etiqueta-skill">JavaScript</span>
-        <span class="etiqueta-skill">Python</span>
-        <span class="etiqueta-skill">PHP</span>
-        <span class="etiqueta-skill">QA Testing & APIs</span>
-        <span class="etiqueta-skill">MySQL / PostgreSQL</span>
-        <span class="etiqueta-skill">Scrum / PM</span>
-        <span class="etiqueta-skill">Git / GitHub</span>
-        <span class="etiqueta-skill">Docker</span>
-        <span class="etiqueta-skill">WordPress</span>
-        <span class="etiqueta-skill">NestJS</span>
-        <span class="etiqueta-skill">Node JS</span>
-        <span class="etiqueta-skill">Habilidades tecnicas con la IA</span>
-      </div>
-    </section>
-
-    <!-- COTIZAR PROYECTO -->
+    <!-- COTIZAR PROYECTO / CONTACTO -->
     <section id="cotizar" class="seccion">
       <div class="caja-formulario reveal">
-        <h2 class="titulo-formulario">Cotiza tu proyecto o trabajemos juntos</h2>
-        <p class="subtitulo-formulario">Completa los datos para enviarme tu solicitud directamente a WhatsApp.</p>
+        <div class="formulario-header">
+          <span class="etiqueta-seccion" data-i18n="contact.eyebrow">Hablemos</span>
+          <h2 class="titulo-formulario" data-i18n="contact.title">Cotiza tu proyecto o trabajemos juntos</h2>
+          <p class="subtitulo-formulario" data-i18n="contact.subtitle">Selecciona un tema rápido o completa los datos para enviarme tu solicitud directamente por WhatsApp.</p>
+        </div>
+
+        <!-- Selección rápida de servicio -->
+        <div class="quick-service-chips" aria-label="Temas rápidos">
+          <button type="button" class="service-chip" data-service-idx="1">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span data-i18n="contact.chipWeb">Sitio Web</span>
+          </button>
+          <button type="button" class="service-chip" data-service-idx="2">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            <span data-i18n="contact.chipMobile">App Móvil</span>
+          </button>
+          <button type="button" class="service-chip" data-service-idx="3">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span data-i18n="contact.chipEcom">E-commerce</span>
+          </button>
+          <button type="button" class="service-chip" data-service-idx="4">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span data-i18n="contact.chipQa">Auditoría QA</span>
+          </button>
+          <button type="button" class="service-chip" data-service-idx="5">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+            <span data-i18n="contact.chipAuto">Automatización &amp; IA</span>
+          </button>
+          <button type="button" class="service-chip" data-service-idx="6">
+            <svg class="chip-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <span data-i18n="contact.chipJob">Vacante / Entrevista</span>
+          </button>
+        </div>
 
         <form id="quoteForm" class="formulario-grid">
-          <input type="text" id="nombre" required placeholder="Tu nombre *" class="input-form">
-          <input type="text" id="empresa" placeholder="Empresa / Negocio" class="input-form">
-          <select id="servicio" class="select-form ancho-completo">
-            <option value="" disabled selected>¿En qué te puedo ayudar? *</option>
-            <option>Crear un sitio web moderno desde cero</option>
-            <option>Mejorar, rediseñar o dar mantenimiento a mi página actual</option>
-            <option>Desarrollar una tienda en línea (E-commerce)</option>
-            <option>Pruebas de calidad (QA) y revisión de errores en software</option>
-            <!-- <option>Diseño de marca, logotipos o identidad visual</option> -->
-            <option>Soporte técnico o automatización de procesos</option>
-            <option>Busco talento: Entrevista para vacante o puesto TI</option>
-            <option>Otro tipo de proyecto o consulta general</option>
+          <input type="text" id="nombre" required placeholder="Tu nombre *" data-i18n-placeholder="contact.phName" class="input-form" />
+          <input type="text" id="empresa" placeholder="Empresa / Negocio" data-i18n-placeholder="contact.phCompany" class="input-form" />
+          <select id="servicio" required class="select-form ancho-completo">
+            <option value="" disabled selected data-i18n="contact.optDefault">¿En qué te puedo ayudar? *</option>
+            <option value="web" data-i18n="contact.opt1">Crear un sitio web o plataforma moderna desde cero</option>
+            <option value="mobile" data-i18n="contact.opt2">Desarrollar una aplicación móvil (Flutter / Firebase)</option>
+            <option value="ecommerce" data-i18n="contact.opt3">Desarrollar u optimizar una tienda en línea (E-commerce)</option>
+            <option value="qa" data-i18n="contact.opt4">Pruebas de calidad (QA), auditoría y depuración de APIs</option>
+            <option value="automation" data-i18n="contact.opt5">Automatización de procesos, CRM o integración con IA</option>
+            <option value="job" data-i18n="contact.opt6">Busco talento: Entrevista para vacante o puesto TI</option>
+            <option value="other" data-i18n="contact.opt7">Otro tipo de proyecto o consulta general</option>
           </select>
-          <textarea id="mensaje" rows="3" required placeholder="Detalles del proyecto o vacante *" class="textarea-form ancho-completo"></textarea>
-          
-          <button type="submit" class="boton-enviar ancho-completo">Enviar Solicitud por WhatsApp</button>
+          <textarea id="mensaje" rows="3" required placeholder="Cuéntame sobre tu proyecto, objetivos o vacante *" data-i18n-placeholder="contact.phMessage" class="textarea-form ancho-completo"></textarea>
+
+          <button type="submit" class="boton-enviar ancho-completo" data-i18n="contact.submit">Enviar Solicitud por WhatsApp →</button>
         </form>
+
+        <div class="contacto-alternativo">
+          <span class="gris" data-i18n="contact.orDirect">¿Prefieres otro canal?</span>
+          <a href="https://www.linkedin.com/in/mauwi05/" target="_blank" rel="noopener noreferrer" class="enlace-esmeralda">LinkedIn</a>
+          <span>•</span>
+          <a href="https://github.com/Mauwi05" target="_blank" rel="noopener noreferrer" class="enlace-esmeralda">GitHub</a>
+          <span>•</span>
+          <a href="mailto:maubeckam05@gmail.com" class="enlace-esmeralda">maubeckam05@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="pie-pagina">
-    <p>© IngSistemas. Mauricio Julián Martínez Rodríguez — (999)-338-6267 | maubeckam05@gmail.com</p>
+    <div class="contenedor footer-contenido">
+      <div class="footer-brand">
+        <span class="corchetes">&lt;</span> Ing. Mauricio Julián Martínez Rodríguez <span class="corchetes">/&gt;</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Mauwi05" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mauwi05/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:maubeckam05@gmail.com">Email</a>
+        <a href="./archivos/CV - ING.MAURICIOMARTINEZ.pdf" target="_blank" rel="noopener noreferrer" data-i18n="footer.cv">CV (PDF)</a>
+      </div>
+      <p class="footer-copy">© <span id="currentYear">2026</span> Mauricio Martínez — +52 (999)-338-6267 | maubeckam05@gmail.com</p>
+    </div>
   </footer>
+
+  <!-- MODAL INTERACTIVO DE VISTA PREVIA DE PROYECTOS -->
+  <div id="projectModal" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="badge-tipo">Proyecto</span>
+          <h3 id="modalTitle" class="modal-title">Título del Proyecto</h3>
+          <p id="modalRole" class="modal-role"></p>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Cerrar ventana">✕</button>
+      </div>
+
+      <div id="modalContent" class="modal-body">
+        <!-- Contenido dinámico inyectado por main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón volver arriba -->
+  <button id="backToTop" class="back-to-top oculto" type="button" aria-label="Volver arriba">↑</button>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./main.js"></script>
 </body>
